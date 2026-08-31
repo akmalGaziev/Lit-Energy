@@ -1,26 +1,500 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant light (&:is(.light *));
+
+/* ==========================================================================
+   LIT ENERGY — дизайн-токены
+   Мятный неон на глубокой тёмной базе. Тёмная тема — по умолчанию.
+   ========================================================================== */
 
 @theme inline {
+  /* Фирменная палитра -> утилиты bg-lit-mint, text-lit-steel, border-lit-mint... */
+  --color-lit-mint: var(--lit-mint);
+  --color-lit-mint-deep: var(--lit-mint-deep);
+  --color-lit-aqua: var(--lit-aqua);
+  --color-lit-ink: var(--lit-ink);
+  --color-lit-graphite: var(--lit-graphite);
+  --color-lit-steel: var(--lit-steel);
+  --color-lit-white: var(--lit-white);
+
+  /* Служебные поверхности: единственный способ рисовать линии и подложки,
+     потому что border-white/8 в светлой теме становится невидимым. */
+  --color-lit-line: var(--lit-line);
+  --color-lit-line-strong: var(--lit-line-strong);
+  --color-lit-hover: var(--lit-hover);
+  --color-lit-faint: var(--lit-faint);
+
+  /* Акцент вкуса — переопределяется на уровне страницы вкуса */
+  --color-flavor: var(--flavor-accent);
+  --color-flavor-deep: var(--flavor-accent-deep);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-oswald);
+  --font-mono: var(--font-geist-mono);
+
+  /* shadcn-мост */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* --- Фирменные константы --- */
+  --lit-mint: #0fe9c0; /* основной неон-акцент: CTA, ссылки, свечение */
+  --lit-mint-deep: #06b79b; /* hover, градиенты */
+  --lit-aqua: #7fffe4; /* светлый блик, подсветка текста */
+  --lit-ink: #04110f; /* фон сайта, почти чёрный с зелёным подтоном */
+  --lit-graphite: #0d1f1c; /* карточки, панели */
+  --lit-steel: #8fa8a3; /* вторичный текст */
+  --lit-white: #f4fffd; /* заголовки */
+
+  /* Служебные поверхности тёмной темы */
+  --lit-line: rgb(255 255 255 / 9%); /* тонкая разделительная линия */
+  --lit-line-strong: rgb(255 255 255 / 15%); /* рамки полей и кнопок */
+  --lit-hover: rgb(255 255 255 / 6%); /* подсветка строки при наведении */
+  --lit-faint: rgb(255 255 255 / 10%); /* крупные декоративные цифры */
+
+  /* Акцент вкуса по умолчанию = фирменная мята */
+  --flavor-accent: var(--lit-mint);
+  --flavor-accent-deep: var(--lit-mint-deep);
+
+  /* --- Тёмная тема (по умолчанию) --- */
+  --background: var(--lit-ink);
+  --foreground: var(--lit-white);
+  --card: var(--lit-graphite);
+  --card-foreground: var(--lit-white);
+  --popover: #0a1917;
+  --popover-foreground: var(--lit-white);
+  --primary: var(--lit-mint);
+  --primary-foreground: #02100d;
+  --secondary: #14302b;
+  --secondary-foreground: var(--lit-white);
+  --muted: #122a26;
+  --muted-foreground: var(--lit-steel);
+  --accent: #16332e;
+  --accent-foreground: var(--lit-aqua);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: var(--lit-mint);
+  --chart-1: var(--lit-mint);
+  --chart-2: var(--lit-aqua);
+  --chart-3: var(--lit-mint-deep);
+  --chart-4: var(--lit-steel);
+  --chart-5: #14302b;
+  --radius: 0.75rem;
+  --sidebar: var(--lit-graphite);
+  --sidebar-foreground: var(--lit-white);
+  --sidebar-primary: var(--lit-mint);
+  --sidebar-primary-foreground: #02100d;
+  --sidebar-accent: #16332e;
+  --sidebar-accent-foreground: var(--lit-aqua);
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: var(--lit-mint);
+}
+
+/* ==========================================================================
+   Светлая тема (класс .light на <html>, ставит next-themes)
+
+   Переворачивается ВЕСЬ фирменный набор целиком, а не отдельные цвета.
+   Приём в том, что --lit-mint становится глубоким бирюзовым, а --lit-ink —
+   почти белым: тогда пара «bg-lit-mint + text-lit-ink», которой набраны все
+   кнопки, сама превращается из «мятная заливка + чёрный текст» в «тёмная
+   заливка + светлый текст». Оба варианта проходят 4.5:1, и ни один класс в
+   компонентах менять не нужно.
+   ========================================================================== */
+.light {
+  --lit-mint: #026a59; /* мята как текст на белом нечитаема — уводим в глубокий бирюзовый */
+  --lit-mint-deep: #014c3f;
+  --lit-aqua: #04574a;
+  --lit-ink: #f4fffd; /* фон страницы и текст на мятной заливке */
+  --lit-graphite: #ffffff; /* карточки и панели */
+  --lit-steel: #4a625d; /* вторичный текст */
+  --lit-white: #04110f; /* заголовки */
+
+  --lit-line: rgb(4 17 15 / 11%);
+  --lit-line-strong: rgb(4 17 15 / 18%);
+  --lit-hover: rgb(4 17 15 / 5%);
+  --lit-faint: rgb(4 17 15 / 12%);
+
+  --background: var(--lit-ink);
+  --foreground: var(--lit-white);
+  --card: var(--lit-graphite);
+  --card-foreground: var(--lit-white);
+  --popover: #ffffff;
+  --popover-foreground: var(--lit-white);
+  --primary: var(--lit-mint);
+  --primary-foreground: var(--lit-ink);
+  --secondary: #e2f7f2;
+  --secondary-foreground: var(--lit-white);
+  --muted: #e8f5f2;
+  --muted-foreground: var(--lit-steel);
+  --accent: #d6f5ee;
+  --accent-foreground: var(--lit-white);
+  --border: var(--lit-line);
+  --input: var(--lit-line-strong);
+  --ring: var(--lit-mint);
+}
+
+/* ==========================================================================
+   Тёмная полоса
+
+   Секции, лежащие на тёмных фотографиях (hero, финальный призыв, хромовый
+   визуал коллабораций), остаются тёмными в обеих темах: осветлять их значило
+   бы подбирать вторые версии всех фоновых снимков. Класс локально возвращает
+   тёмные значения токенов, поэтому вложенная разметка работает без правок.
+   ========================================================================== */
+.lit-dark-band {
+  --lit-mint: #0fe9c0;
+  --lit-mint-deep: #06b79b;
+  --lit-aqua: #7fffe4;
+  --lit-ink: #04110f;
+  --lit-graphite: #0d1f1c;
+  --lit-steel: #8fa8a3;
+  --lit-white: #f4fffd;
+
+  --lit-line: rgb(255 255 255 / 9%);
+  --lit-line-strong: rgb(255 255 255 / 15%);
+  --lit-hover: rgb(255 255 255 / 6%);
+  --lit-faint: rgb(255 255 255 / 10%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    /* Не даём горизонтальному переполнению ломать мобильный вьюпорт */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight uppercase;
+  }
+
+  /* Фокус-кольца: всегда видимые, всегда мятные */
+  :focus-visible {
+    outline: 2px solid var(--flavor-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--flavor-accent);
+    color: #02100d;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Фирменный наклон заголовков — у Oswald нет истинного курсива,
+     поэтому даём контролируемый наклон вправо. */
+  .lit-slant {
+    transform: skewX(-7deg);
+    transform-origin: left bottom;
+  }
+
+  /* Мятное свечение под кнопкой / карточкой */
+  .lit-glow {
+    box-shadow: 0 0 30px
+      color-mix(in srgb, var(--flavor-accent) 35%, transparent);
+  }
+
+  /* Диагональная «молния» из логотипа — разделитель секций */
+  .lit-bolt-divider {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--flavor-accent) 45%, transparent),
+      transparent
+    );
+  }
+
+  /* Маска-«молния» для изображений */
+  .lit-bolt-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 62% 78%, 44% 100%, 44% 78%, 0 78%);
+  }
+
+  .lit-shear-clip {
+    clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+  }
+}
+
+@layer utilities {
+  /* Сетка-«техно» на фонах секций */
+  .lit-grid-bg {
+    background-image: linear-gradient(
+        to right,
+        rgb(255 255 255 / 3%) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .lit-text-glow {
+    text-shadow: 0 0 24px
+      color-mix(in srgb, var(--flavor-accent) 55%, transparent);
+  }
+}
+
+/* Пульсация активного пункта навигации */
+@keyframes lit-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--flavor-accent) 45%, transparent);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 20px
+      color-mix(in srgb, var(--flavor-accent) 75%, transparent);
+    opacity: 0.75;
+  }
+}
+
+.animate-lit-pulse {
+  animation: lit-pulse 2.4s ease-in-out infinite;
+}
+
+/* Уважаем системную настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Тонкий мятный скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--lit-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #1b3a35;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lit-mint-deep);
+}
+
+/* ==========================================================================
+   Hero со скролл-раскрытием
+
+   JS выставляет только прогресс --p (0..1). Всю геометрию считает CSS, поэтому
+   раскрытие само подстраивается под ширину экрана, а без JS видно корректный
+   первый кадр.
+   ========================================================================== */
+
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.lit-hero {
+  --p: 0;
+}
+
+/* Банка: от карточки по центру до почти всей ширины экрана */
+.lit-hero-media {
+  width: calc(300px + var(--p) * (min(1120px, 92vw) - 300px));
+  height: calc(380px + var(--p) * (min(78svh, 820px) - 380px));
+  max-width: 92vw;
+  border-radius: calc(24px + var(--p) * 8px);
+}
+
+/* Фон гаснет, оставляя банку на почти чёрном */
+.lit-hero-bg {
+  opacity: calc(1 - var(--p) * 0.72);
+}
+
+/* Заголовок и дата разъезжаются, освобождая банку */
+.lit-hero-title {
+  transform: translate3d(calc(var(--p) * 21vw), 0, 0);
+}
+
+.lit-hero-date {
+  transform: translate3d(calc(var(--p) * -21vw), 0, 0);
+}
+
+/* Подсказка исчезает, как только прокрутка началась */
+.lit-hero-hint {
+  opacity: calc(1 - var(--p) * 5);
+}
+
+@keyframes lit-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.lit-hero-wheel {
+  animation: lit-wheel 1.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Зерно
+
+   Тонкий шум поверх всей страницы: убирает «пластиковость» больших плоских
+   заливок и мягко маскирует полосы в градиентах. Слой не ловит события и
+   лежит выше всего, поэтому фактура одинаковая и на модалках.
+   ========================================================================== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.light body::after {
+  opacity: 0.03;
+}
+
+/* ==========================================================================
+   Бегущая строка
+   ========================================================================== */
+@keyframes lit-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.lit-marquee-track {
+  animation: lit-marquee 32s linear infinite;
+}
+
+/* На наведение лента замирает — так успеваешь прочитать */
+.lit-marquee:hover .lit-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Подсветка карточки за курсором
+
+   Координаты курсора приезжают в --mx/--my из обработчика, а рисует пятно
+   CSS. Только для точных указателей: на тачскрине «наведения» нет, пятно
+   зависло бы в месте последнего касания.
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .lit-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--flavor-accent) 16%, transparent),
+      transparent 70%
+    );
+  }
+
+  .lit-spotlight:hover::before,
+  .lit-spotlight:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Появление блоков
+
+   Скрытое состояние держится классом, а не инлайн-стилем, чтобы при
+   prefers-reduced-motion можно было отключить его целиком одним правилом.
+   ========================================================================== */
+.lit-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.lit-reveal-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
